@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Renamer & Zip Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Image Renamer</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <div class="input-group">
+                <label for="lastNumber">Last Used Number:</label>
+                <input type="number" id="lastNumber" min="0" value="0" required>
+                <small>Enter the last number used (e.g., if last image was IMG5, enter 5)</small>
+            </div>
+
+            <div class="input-group">
+                <label for="initials">Initials (2 letters):</label>
+                <input type="text" id="initials" maxlength="2" pattern="[A-Za-z]{2}" required>
+                <small>Enter 2 letters for the initials</small>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                <div class="upload-content" id="uploadContent">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Click or drag images here to upload</p>
+                    <p class="upload-hint">Multiple images supported</p>
+                </div>
+                <div class="image-grid" id="imageGrid"></div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="processBtn" class="btn btn-primary" disabled>
+                <span class="btn-text">Process & Download Zip</span>
+                <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+            </button>
+            <button id="clearBtn" class="btn btn-secondary" style="display: none;">Clear All</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
